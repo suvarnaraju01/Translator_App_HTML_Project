@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Translator App</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(to right,#8360c3,#2ebf91);
+    }
+
+    .container{
+      width:400px;
+      background:white;
+      padding:30px;
+      border-radius:15px;
+      text-align:center;
+      box-shadow:0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    h1{
+      margin-bottom:20px;
+    }
+
+    textarea{
+      width:100%;
+      height:120px;
+      padding:10px;
+      border:1px solid #ccc;
+      border-radius:5px;
+      resize:none;
+      outline:none;
+      margin-bottom:15px;
+    }
+
+    select{
+      width:100%;
+      padding:10px;
+      margin-bottom:15px;
+      border:1px solid #ccc;
+      border-radius:5px;
+    }
+
+    button{
+      width:100%;
+      padding:12px;
+      border:none;
+      background:black;
+      color:white;
+      border-radius:5px;
+      cursor:pointer;
+      margin-bottom:20px;
+    }
+
+    button:hover{
+      background:#333;
+    }
+
+    .result{
+      background:#f2f2f2;
+      padding:15px;
+      border-radius:5px;
+      min-height:60px;
+      text-align:left;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Translator App</h1>
+
+    <textarea id="text"
+      placeholder="Enter text"></textarea>
+
+    <select id="language">
+      <option value="te">Telugu</option>
+      <option value="hi">Hindi</option>
+      <option value="ta">Tamil</option>
+      <option value="fr">French</option>
+      <option value="es">Spanish</option>
+    </select>
+
+    <button onclick="translateText()">
+      Translate
+    </button>
+
+    <div class="result" id="result">
+      Translation will appear here
+    </div>
+
+  </div>
+
+  <script>
+
+    async function translateText(){
+
+      let text=
+      document.getElementById("text").value;
+
+      let language=
+      document.getElementById("language").value;
+
+      if(text===""){
+        alert("Please enter text");
+        return;
+      }
+
+      let url=
+      `https://api.mymemory.translated.net/get?q=${text}&langpair=en|${language}`;
+
+      let response=await fetch(url);
+
+      let data=await response.json();
+
+      document.getElementById("result")
+      .innerText=
+      data.responseData.translatedText;
+
+    }
+
+  </script>
+
+</body>
+</html>
